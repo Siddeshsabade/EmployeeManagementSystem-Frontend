@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg" style="background-color: black;">
+
+  <a class="navbar-brand" routerLink="/" style="color: white;">Employee App</a>
+
+
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav me-auto">
+
+      <li class="nav-item" *ngIf="isLoggedIn()">
+        <a class="nav-link" routerLink="/employees" style="color: #ddd;">Employees</a>
+      </li>
+
+      <li class="nav-item" *ngIf="isAdmin()">
+        <a class="nav-link" routerLink="/audit" style="color: #ddd;">Audit</a>
+
+      </li>
+
+    </ul>
+
+    <ul class="navbar-nav ms-auto">
+
+      <li class="nav-item text-white mt-2 me-3" *ngIf="isLoggedIn()">
+        Logged in as: <b>{{ getRole() }}</b>
+      </li>
+
+      <li class="nav-item" *ngIf="isLoggedIn()">
+        <button class="btn btn-outline-light btn-sm" style="color: red; border-color: red;"
+          (click)="logout()">Logout</button>
+
+      </li>
+
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

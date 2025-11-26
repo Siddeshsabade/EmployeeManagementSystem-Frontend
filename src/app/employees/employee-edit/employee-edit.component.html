@@ -1,0 +1,28 @@
+<div class="container mt-4" style="max-width: 650px;">
+
+  <h2 class="fw-bold text-center text-primary mb-4">Edit Employee</h2>
+
+  <div class="card shadow-lg">
+    <div class="card-body">
+
+      <div class="mb-3">
+        <label class="fw-bold">Name</label>
+        <input class="form-control" [(ngModel)]="employee.name">
+      </div>
+
+      <div class="mb-3">
+        <label class="fw-bold">Email</label>
+        <input class="form-control" [(ngModel)]="employee.email">
+      </div>
+
+      <div class="mb-3">
+        <label class="fw-bold">Salary</label>
+        <input type="number" class="form-control" [(ngModel)]="employee.salary">
+      </div>
+
+      <button class="btn btn-primary me-2" (click)="update()">Update</button>
+      <a class="btn btn-secondary" routerLink="/employees">Cancel</a>
+
+    </div>
+  </div>
+</div>

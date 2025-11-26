@@ -1,0 +1,35 @@
+<div class="container mt-5" style="max-width: 400px">
+
+  <h3 class="text-center mb-3">
+    {{ isSignup ? 'Create Account' : 'Login' }}
+  </h3>
+
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" class="form-control" [(ngModel)]="email">
+  </div>
+
+  <div class="mb-3">
+    <label>Password</label>
+    <input type="password" class="form-control" [(ngModel)]="password">
+  </div>
+
+  <div *ngIf="isSignup" class="mb-3">
+    <label>Signup as:</label>
+    <select class="form-control" [(ngModel)]="role">
+      <option value="USER">User</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary w-100" (click)="isSignup ? signup() : login()">
+    {{ isSignup ? 'Sign Up' : 'Login' }}
+  </button>
+
+  <p class="text-center mt-3">
+    <a href="#" (click)="isSignup = !isSignup">
+      {{ isSignup ? 'Already have an account? Login' : 'Don’t have an account? Sign Up' }}
+    </a>
+  </p>
+
+</div>

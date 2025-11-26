@@ -1,0 +1,31 @@
+<div class="container mt-4" style="max-width: 650px;">
+
+  <h2 class="fw-bold text-center text-primary mb-4">Employee Details</h2>
+
+  <div class="card shadow-lg">
+    <div class="card-body">
+
+      <table class="table table-bordered">
+        <tr>
+          <th>ID</th>
+          <td>{{ employee.id }}</td>
+        </tr>
+        <tr>
+          <th>Name</th>
+          <td>{{ employee.name }}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{ employee.email }}</td>
+        </tr>
+        <tr>
+          <th>Salary</th>
+          <td>₹{{ employee.salary }}</td>
+        </tr>
+      </table>
+
+      <a class="btn btn-secondary mt-2" routerLink="/employees">Back</a>
+
+    </div>
+  </div>
+</div>

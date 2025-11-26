@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h2 class="mb-4 fw-bold text-center" style="color: #555;">Employees</h2>
+
+
+  <div class="text-end mb-3">
+
+    <a routerLink="/employees/add" class="btn mb-3" style="background-color: #28a745; color: white;">
+      + Add Employee
+    </a>
+
+  </div>
+
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white fw-bold">
+      Employee Records
+    </div>
+
+    <div class="card-body p-0">
+      <table class="table table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let emp of employees">
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>₹{{ emp.salary }}</td>
+            <td>
+
+
+
+              <a class="btn btn-sm" [routerLink]="['/employees/view', emp.id]"
+                style="background-color:#a3c4f3; color:#063970;">
+                View
+              </a>
+              <a class="btn btn-sm ms-1" [routerLink]="['/employees/edit', emp.id]"
+                style="background-color:#ffe9a3; color:#76520e;">
+                Edit
+              </a>
+              <button class="btn btn-sm ms-1" (click)="delete(emp.id)" style="background-color:#ffb3b3; color:#7a0000;">
+                Delete
+              </button>
+
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>
